@@ -6,6 +6,7 @@ Edita los textos y listas de la sección DATOS y vuelve a ejecutar.
 import math
 import os
 import random
+import re
 
 OUT = os.environ.get("OUT_DIR", "assets")
 
@@ -605,7 +606,7 @@ def main():
     save("work-flight", work_flight())
     save("work-pix2pix", work_pix2pix())
     for i, (st, name, desc, tech, yr) in enumerate(PROYECTOS):
-        save(f"project-{i+1}", project_row(i, st, name, desc, tech, yr, linked=st != "EN CURSO", first=i == 0, last=i == len(PROYECTOS) - 1))
+        save("row-" + re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-"), project_row(i, st, name, desc, tech, yr, linked=st != "EN CURSO", first=i == 0, last=i == len(PROYECTOS) - 1))
     save("stack", stack())
     print("SVG generados en", OUT)
 
