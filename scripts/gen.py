@@ -26,7 +26,6 @@ SECCIONES = [  # (archivo, número, título)
     ("sec-work", "02", "PROYECTOS DESTACADOS"),
     ("sec-projects", "03", "PROYECTOS"),
     ("sec-stack", "04", "STACK"),
-    ("sec-activity", "05", "TELEMETRÍA"),
 ]
 
 PROYECTOS = [  # (estado, nombre, descripción, tecnologías, año)
@@ -459,29 +458,23 @@ def work_vigia():
 
 
 # ─────────────────────── REGISTRO DE MISIONES ───────────────────────
-def projects():
-    rows = PROYECTOS
-    rh = 52
-    h = 64 + rh * len(rows) + 22
-    b = f'<rect x="0.5" y="0.5" width="{W-1}" height="{h-1}" rx="6" fill="{PANEL}" stroke="{LINE}"/>' + brackets(10, 10, W - 20, h - 20)
-    b += t(30, 42, "REPOSITORIOS · ACTIVIDAD", 9, DIM, MONO, 400, 1.5)
-    b += t(W - 30, 42, f"{len(PROYECTOS):02d} PROYECTOS", 9, DIM, MONO, 400, 1.5, "end")
-    for i, (st, name, desc, tech, yr) in enumerate(rows):
-        y = 56 + i * rh
-        last = False
-        b += f'<line x1="28" y1="{y}" x2="{W-28}" y2="{y}" stroke="{LINE}"/>'
-        if i == 0:
-            b += f'<rect x="28" y="{y+8}" width="3" height="{rh-16}" fill="url(#g)"/>'
-        b += t(42, y + 31, f"P-{i+1:02d}", 10, DIM if last else BLUE, MONO, 700, 1)
-        b += t(96, y + 24, name, 16, DIM if last else TXT, SANS, 600, 0)
-        b += t(96, y + 42, desc, 11.5, DIM if last else MUT, SANS, 400, 0)
-        if tech:
-            b += t(W - 200, y + 31, tech, 8.5, DIM, MONO, 400, 1, "end")
-        if True:
-            live = st == "EN CURSO"
-            b += f'<rect x="{W-176}" y="{y+23}" width="8" height="8" fill="{CYAN if not live else BLUE}">' + ('<animate attributeName="opacity" values="1;.2;1" dur="1.4s" repeatCount="indefinite"/>' if live else '') + '</rect>'
-            b += t(W - 162, y + 31, st, 9, TXT, MONO, 700, 1.2)
-            b += t(W - 30, y + 31, yr, 9.5, DIM, MONO, 400, 1, "end")
+def project_row(i, st, name, desc, tech, yr, linked):
+    h = 66
+    live = st == "EN CURSO"
+    b = f'<rect x="0.5" y="0.5" width="{W-1}" height="{h-1}" rx="6" fill="{PANEL}" stroke="{LINE}"/>'
+    b += f'<rect x="1" y="12" width="3" height="{h-24}" fill="{"url(#g)" if live else BLUE}"/>'
+    b += t(24, 38, f"P-{i+1:02d}", 10, BLUE, MONO, 700, 1)
+    b += t(78, 30, name, 16, TXT, SANS, 600, 0)
+    b += t(78, 49, desc, 11.5, MUT, SANS, 400, 0)
+    b += t(W - 236, 38, tech, 8.5, DIM, MONO, 400, 1, "end")
+    b += (f'<rect x="{W-214}" y="30" width="8" height="8" fill="{BLUE if live else CYAN}">'
+          + ('<animate attributeName="opacity" values="1;.2;1" dur="1.4s" repeatCount="indefinite"/>' if live else '') + '</rect>')
+    b += t(W - 200, 38, st, 9, TXT, MONO, 700, 1.2)
+    if linked:
+        b += f'<rect x="{W-74}" y="21" width="56" height="24" rx="3" fill="none" stroke="{LINE}"/>'
+        b += t(W - 46, 37, "VER ↗", 9.5, CYAN, MONO, 700, 1, "middle")
+    else:
+        b += t(W - 46, 37, yr, 9.5, DIM, MONO, 400, 1, "middle")
     return svg(W, h, b)
 
 
@@ -542,15 +535,15 @@ def main():
         save(f, link_btn(canal, tit, acc, i + 2))
     for f, n, tit in SECCIONES:
         save(f, section(n, tit))
-    for i in range(1, 5):
+    for i in range(1, 4):
         save(f"divider-{i}", divider(i))
     save("work-tfg", work_tfg())
     save("work-vigia", work_vigia())
     save("work-flight", work_flight())
     save("work-pix2pix", work_pix2pix())
-    save("projects", projects())
+    for i, (st, name, desc, tech, yr) in enumerate(PROYECTOS):
+        save(f"project-{i+1}", project_row(i, st, name, desc, tech, yr, linked=st != "EN CURSO"))
     save("stack", stack())
-    save("footer", footer())
     print("SVG generados en", OUT)
 
 

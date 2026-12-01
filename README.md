@@ -31,23 +31,14 @@ Ahora mismo, en órbita con mi **TFG**: un modelo de calidad de tiro (**xG**) pa
 
 <img src="assets/sec-projects.svg" width="100%" alt="Proyectos" />
 
-<img src="assets/projects.svg" width="100%" alt="Proyectos: TFG xG-Baloncesto (privado, en curso); Vigia (contributor); Flight-Delay-Streaming-Pipeline; Traduccion-Imagenes-Satelitales; Hybrid." />
+<img src="assets/project-1.svg" width="100%" alt="P-01 · TFG xG-Baloncesto — Calidad de tiro (expected goals) en NBA y Euroliga · privado, en curso" />
+<a href="https://github.com/cmartinezmeco/Vigia"><img src="assets/project-2.svg" width="100%" alt="P-02 · Vigia — Radar de anomalías en ventas diarias · contributor" /></a>
+<a href="https://github.com/guilleeca/Flight-Delay-Streaming-Pipeline"><img src="assets/project-3.svg" width="100%" alt="P-03 · Flight-Delay-Streaming-Pipeline" /></a>
+<a href="https://github.com/guilleeca/Traduccion-Imagenes-Satelitales"><img src="assets/project-4.svg" width="100%" alt="P-04 · Traduccion-Imagenes-Satelitales" /></a>
+<a href="https://github.com/guilleeca/Hybrid"><img src="assets/project-5.svg" width="100%" alt="P-05 · Hybrid" /></a>
 
 <img src="assets/divider-3.svg" width="100%" alt="" />
 
 <img src="assets/sec-stack.svg" width="100%" alt="Stack" />
 
 <img src="assets/stack.svg" width="100%" alt="Stack — Datos: SQL, PostgreSQL, MongoDB, Cassandra, Apache Iceberg, MinIO; Streaming: Kafka, Spark, Spark Streaming; ML e IA: PyTorch, scikit-learn, XGBoost, Spark MLlib, MLflow, GANs; Ops: Docker, Kubernetes, Airflow, Databricks, Grafana; Código: Python, Scala, Pandas, NumPy, Flask, JavaScript; Tools: Git, Linux, Jupyter, Google Colab." />
-
-<img src="assets/divider-4.svg" width="100%" alt="" />
-
-<img src="assets/sec-activity.svg" width="100%" alt="Telemetría" />
-
-<p>
-  <img src="assets/stats.svg" width="49%" alt="Estadísticas de GitHub" />
-  <img src="assets/langs.svg" width="49%" alt="Lenguajes más usados" />
-</p>
-
-<img src="assets/activity.svg" width="100%" alt="Contribuciones del último año" />
-
-<img src="assets/footer.svg" width="100%" alt="Fin de la transmisión — Guillermo Caminero Araus" />
