@@ -1,48 +1,53 @@
+<img src="assets/header.svg" width="100%" alt="Guillermo Caminero Araus — Ingeniería y Sistemas de Datos · ETSIT-UPM. Globo con una órbita y la estación de tierra en Madrid." />
+
 <p align="center">
-  <img src="assets/header.svg" width="100%" alt="Guillermo Caminero Araus · Data Engineer" />
+  <a href="https://www.linkedin.com/in/guillermo-caminero-araus/"><img src="assets/link-linkedin.svg" height="64" alt="LinkedIn" /></a>
+  &nbsp;&nbsp;
+  <a href="https://mail.google.com/mail/?view=cm&fs=1&to=camineroarausguillermo@gmail.com"><img src="assets/link-email.svg" height="64" alt="Email" /></a>
 </p>
 
-<p align="center">
-  <a href="https://www.linkedin.com/in/guillermo-caminero-araus/"><img src="assets/btn-linkedin.svg" height="52" alt="LinkedIn" /></a>
-  &nbsp;
-     <a href="https://mail.google.com/mail/?view=cm&fs=1&to=camineroarausguillermo@gmail.com"><img src="assets/btn-email.svg" height="52" alt="Email" /></a>
-  &nbsp;
-  <a href="https://github.com/guilleeca?tab=repositories"><img src="assets/btn-repos.svg" height="52" alt="Proyectos" /></a>
+<img src="assets/sec-about.svg" width="100%" alt="Sobre mí" />
+
+Estudiante de **Ingeniería y Sistemas de Datos** en la **ETSIT-UPM**.
+
+Me muevo entre **ingeniería de datos**, **streaming**, **machine learning** y **cloud**: sistemas que llevan el dato desde que se genera hasta que se convierte en una decisión.
+
+Ahora mismo, en órbita con mi **TFG**: un modelo de calidad de tiro (**xG**) para baloncesto.
+
+<img src="assets/divider-1.svg" width="100%" alt="" />
+
+<img src="assets/sec-work.svg" width="100%" alt="Proyectos destacados" />
+
+<p>
+  <img src="assets/work-tfg.svg" width="49%" alt="TFG en curso (privado) — Calidad de tiro: xG en baloncesto con datos de NBA y Euroliga, perfiles de jugador por clustering y transfer learning." />
+  <a href="https://github.com/cmartinezmeco/Vigia"><img src="assets/work-vigia.svg" width="49%" alt="Vigía (contributor) — Radar de anomalías en ventas diarias: detecta, prioriza y explica con XGBoost, Databricks e IA generativa. IndesIAhack 2026." /></a>
+</p>
+<p>
+  <a href="https://github.com/guilleeca/Flight-Delay-Streaming-Pipeline"><img src="assets/work-flight.svg" width="49%" alt="Retrasos de vuelos en tiempo real — Kafka, Spark y Cassandra, con Iceberg, MLflow, Airflow y Kubernetes." /></a>
+  <a href="https://github.com/guilleeca/Traduccion-Imagenes-Satelitales"><img src="assets/work-pix2pix.svg" width="49%" alt="Satélite y mapa en ambas direcciones con GANs — Pix2Pix (U-Net + PatchGAN) en PyTorch." /></a>
 </p>
 
-<br/>
+<img src="assets/divider-2.svg" width="100%" alt="" />
 
-<img src="assets/title-about.svg" width="100%" alt="Sobre mí" />
+<img src="assets/sec-projects.svg" width="100%" alt="Proyectos" />
 
-<img src="assets/about.svg" width="100%" alt="Soy Guillermo, estudiante de Ciencia de Datos e Ingeniería en la UPM." />
+<img src="assets/projects.svg" width="100%" alt="Proyectos: TFG xG-Baloncesto (privado, en curso); Vigia (contributor); Flight-Delay-Streaming-Pipeline; Traduccion-Imagenes-Satelitales; Hybrid." />
 
-<br/><br/>
+<img src="assets/divider-3.svg" width="100%" alt="" />
 
-<img src="assets/title-stack.svg" width="100%" alt="Stack" />
+<img src="assets/sec-stack.svg" width="100%" alt="Stack" />
 
-<img src="assets/stack.svg" width="100%" alt="Python, SQL, Scala, JavaScript, Spark, Kafka, Airflow, PostgreSQL, MongoDB, Pandas, NumPy, scikit-learn, PyTorch, TensorFlow, Docker, Git, Linux, Jupyter" />
+<img src="assets/stack.svg" width="100%" alt="Stack — Datos: SQL, PostgreSQL, MongoDB, Cassandra, Apache Iceberg, MinIO; Streaming: Kafka, Spark, Spark Streaming; ML e IA: PyTorch, scikit-learn, XGBoost, Spark MLlib, MLflow, GANs; Ops: Docker, Kubernetes, Airflow, Databricks, Grafana; Código: Python, Scala, Pandas, NumPy, Flask, JavaScript; Tools: Git, Linux, Jupyter, Google Colab." />
 
-<br/><br/>
+<img src="assets/divider-4.svg" width="100%" alt="" />
 
-<img src="assets/title-projects.svg" width="100%" alt="Proyectos" />
+<img src="assets/sec-activity.svg" width="100%" alt="Telemetría" />
 
-<a href="https://github.com/guilleeca/Flight-Delay-Streaming-Pipeline"><img src="assets/project-flight.svg" width="100%" alt="Flight Delay Streaming Pipeline" /></a>
-
-<a href="https://github.com/guilleeca/Traduccion-Imagenes-Satelitales"><img src="assets/project-sat.svg" width="100%" alt="Traducción de Imágenes Satelitales" /></a>
-
-<a href="https://github.com/guilleeca/Hybrid"><img src="assets/project-hybrid.svg" width="100%" alt="Hybrid" /></a>
-
-<br/><br/>
-
-<img src="assets/title-activity.svg" width="100%" alt="Actividad" />
-
-<p align="center">
+<p>
   <img src="assets/stats.svg" width="49%" alt="Estadísticas de GitHub" />
   <img src="assets/langs.svg" width="49%" alt="Lenguajes más usados" />
 </p>
 
-<p align="center">
-  <img src="assets/activity.svg" width="100%" alt="Contribuciones del último año" />
-</p>
+<img src="assets/activity.svg" width="100%" alt="Contribuciones del último año" />
 
-<img src="assets/footer.svg" width="100%" alt="" />
+<img src="assets/footer.svg" width="100%" alt="Fin de la transmisión — Guillermo Caminero Araus" />
