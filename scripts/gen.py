@@ -505,17 +505,23 @@ def work_vigia():
 
 
 # ─────────────────────── REGISTRO DE MISIONES ───────────────────────
-ROW_BG = "#0D1117"  # mismo fondo que GitHub en modo oscuro: los huecos entre filas no se ven
-
-
-def project_row(i, st, name, desc, tech, yr, linked, first=False):
+def project_row(i, st, name, desc, tech, yr, linked, first=False, last=False):
     h = 66
     live = st == "EN CURSO"
-    b = f'<rect width="{W}" height="{h}" fill="{ROW_BG}"/>'
+    r = 6
+    # fondo de tarjeta: esquinas redondeadas solo arriba (primera fila) y abajo (última)
+    top = f"M0.5,{r+0.5} A{r},{r} 0 0 1 {r+0.5},0.5 H{W-r-0.5} A{r},{r} 0 0 1 {W-0.5},{r+0.5}" if first else f"M0.5,0 H{W-0.5}"
+    bot = f"V{h-r-0.5} A{r},{r} 0 0 1 {W-r-0.5},{h-0.5} H{r+0.5} A{r},{r} 0 0 1 0.5,{h-r-0.5}" if last else f"V{h} H0.5"
+    b = f'<path d="{top} {bot} Z" fill="{PANEL}"/>'
+    side = f'M0.5,{h if not last else h-r} V{r if first else 0} M{W-0.5},{r if first else 0} V{h if not last else h-r}'
+    b += f'<path d="{side}" stroke="{LINE}" fill="none"/>'
     if first:
-        b += f'<line x1="0" y1="0.5" x2="{W}" y2="0.5" stroke="{LINE}"/>'
-    b += f'<line x1="0" y1="{h-0.5}" x2="{W}" y2="{h-0.5}" stroke="{LINE}"/>'
-    b += f'<rect x="0" y="14" width="3" height="{h-28}" fill="{"url(#g)" if live else BLUE}"/>'
+        b += f'<path d="{top}" stroke="{LINE}" fill="none"/>'
+    if last:
+        b += f'<path d="M{W-0.5},{h-r-0.5} A{r},{r} 0 0 1 {W-r-0.5},{h-0.5} H{r+0.5} A{r},{r} 0 0 1 0.5,{h-r-0.5}" stroke="{LINE}" fill="none"/>'
+    else:
+        b += f'<line x1="20" y1="{h-0.5}" x2="{W-20}" y2="{h-0.5}" stroke="{LINE}"/>'
+    b += f'<rect x="1" y="14" width="3" height="{h-28}" fill="{"url(#g)" if live else BLUE}"/>'
     b += t(22, 38, f"P-{i+1:02d}", 10, BLUE, MONO, 700, 1)
     b += t(76, 30, name, 16, TXT, SANS, 600, 0)
     b += t(76, 49, desc, 11.5, MUT, SANS, 400, 0)
@@ -596,7 +602,7 @@ def main():
     save("work-flight", work_flight())
     save("work-pix2pix", work_pix2pix())
     for i, (st, name, desc, tech, yr) in enumerate(PROYECTOS):
-        save(f"project-{i+1}", project_row(i, st, name, desc, tech, yr, linked=st != "EN CURSO", first=i == 0))
+        save(f"project-{i+1}", project_row(i, st, name, desc, tech, yr, linked=st != "EN CURSO", first=i == 0, last=i == len(PROYECTOS) - 1))
     save("stack", stack())
     print("SVG generados en", OUT)
 

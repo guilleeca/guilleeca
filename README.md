@@ -27,7 +27,7 @@
 
 <img src="assets/sec-projects.svg" width="100%" alt="Proyectos" />
 
-<p><img src="assets/project-1.svg" width="100%" alt="P-01 · TFG xG-Baloncesto — Calidad de tiro (expected goals) en NBA y Euroliga · privado, en curso" /><a href="https://github.com/cmartinezmeco/Vigia"><img src="assets/project-2.svg" width="100%" alt="P-02 · Vigia — Radar de anomalías en ventas diarias · contributor" /></a><a href="https://github.com/guilleeca/Flight-Delay-Streaming-Pipeline"><img src="assets/project-3.svg" width="100%" alt="P-03 · Flight-Delay-Streaming-Pipeline" /></a><a href="https://github.com/guilleeca/Traduccion-Imagenes-Satelitales"><img src="assets/project-4.svg" width="100%" alt="P-04 · Traduccion-Imagenes-Satelitales" /></a><a href="https://github.com/guilleeca/Hybrid"><img src="assets/project-5.svg" width="100%" alt="P-05 · Hybrid" /></a></p>
+<p><img src="assets/project-1.svg" width="100%" align="top" alt="P-01 · TFG xG-Baloncesto — Calidad de tiro (expected goals) en NBA y Euroliga · privado, en curso" /><a href="https://github.com/cmartinezmeco/Vigia"><img src="assets/project-2.svg" width="100%" align="top" alt="P-02 · Vigia — Radar de anomalías en ventas diarias · contributor" /></a><a href="https://github.com/guilleeca/Flight-Delay-Streaming-Pipeline"><img src="assets/project-3.svg" width="100%" align="top" alt="P-03 · Flight-Delay-Streaming-Pipeline" /></a><a href="https://github.com/guilleeca/Traduccion-Imagenes-Satelitales"><img src="assets/project-4.svg" width="100%" align="top" alt="P-04 · Traduccion-Imagenes-Satelitales" /></a><a href="https://github.com/guilleeca/Hybrid"><img src="assets/project-5.svg" width="100%" align="top" alt="P-05 · Hybrid" /></a></p>
 
 <img src="assets/divider-3.svg" width="100%" alt="" />
 
