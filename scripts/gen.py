@@ -265,6 +265,50 @@ def divider(seed):
     return svg(W, h, b)
 
 
+# ─────────────────────────── SOBRE MÍ ───────────────────────────
+SOBRE_MI = [  # cada línea: lista de (texto, negrita)
+    [("Estudiante de ", 0), ("Ingeniería y Sistemas de Datos", 1), (" en la ", 0), ("ETSIT-UPM", 1), (".", 0)],
+    [],
+    [("Me muevo entre ", 0), ("ingeniería de datos", 1), (", ", 0), ("streaming", 1), (",", 0)],
+    [("machine learning", 1), (" y ", 0), ("cloud", 1), (": sistemas que llevan el dato", 0)],
+    [("desde que se genera hasta que se convierte en decisión.", 0)],
+    [],
+    [("Ahora mismo, en órbita con mi ", 0), ("TFG", 1), (": un modelo de", 0)],
+    [("calidad de tiro (", 0), ("xG", 1), (") para baloncesto.", 0)],
+]
+FICHA = [("GRADO", "Ing. y Sistemas de Datos"), ("CENTRO", "ETSIT · UPM"), ("BASE", "Madrid"),
+         ("FOCO", "Data Eng · ML · Cloud"), ("ESTADO", "TFG en curso")]
+
+
+def about():
+    h = 316
+    b = f'<rect x="0.5" y="0.5" width="{W-1}" height="{h-1}" rx="6" fill="{PANEL}" stroke="{LINE}"/>' + brackets(10, 10, W - 20, h - 20)
+    c, cw = chip(28, 28, "PERFIL", 11)
+    b += c + t(28 + cw + 10, 42, "OPERADOR · GUILLERMO CAMINERO", 10, MUT, MONO, 400, 1.5)
+    y = 100
+    for line in SOBRE_MI:
+        if line:
+            b += f'<text x="28" y="{y}" font-family="{SANS}" font-size="15.5" fill="{MUT}" xml:space="preserve">'
+            for txt, bold in line:
+                b += f'<tspan font-weight="700" fill="{TXT}">{esc(txt)}</tspan>' if bold else esc(txt)
+            b += "</text>"
+        y += 24 if line else 14
+    # ficha
+    fx, fy, fw = 540, 64, W - 540 - 28
+    b += f'<rect x="{fx}" y="{fy}" width="{fw}" height="{h-fy-30}" rx="4" fill="{INK}" stroke="{LINE}"/>'
+    b += t(fx + 16, fy + 24, "FICHA TÉCNICA", 9, DIM, MONO, 400, 1.5)
+    for i, (k, v) in enumerate(FICHA):
+        ry = fy + 54 + i * 36
+        b += f'<line x1="{fx+16}" y1="{ry-22}" x2="{fx+fw-16}" y2="{ry-22}" stroke="{GRID}"/>'
+        b += t(fx + 16, ry, k, 9.5, BLUE, MONO, 700, 1.5)
+        if k == "ESTADO":
+            b += (f'<circle cx="{fx+96}" cy="{ry-4}" r="4" fill="{CYAN}"><animate attributeName="opacity" values="1;.25;1" dur="1.6s" repeatCount="indefinite"/></circle>')
+            b += t(fx + 108, ry, v, 13, TXT, SANS, 600, 0)
+        else:
+            b += t(fx + 90, ry, v, 13, TXT, SANS, 600, 0)
+    return svg(W, h, b)
+
+
 # ─────────────────────── MISIONES DESTACADAS ───────────────────────
 def card_frame(w, h, tag, meta):
     b = f'<rect x="0.5" y="0.5" width="{w-1}" height="{h-1}" rx="6" fill="{PANEL}" stroke="{LINE}"/>'
@@ -307,7 +351,8 @@ def work_flight():
         b += t(x, py - 18, lab, 10, MUT, MONO, 400, 1.5, "middle")
     b += t(28, 372, "RETRASOS DE VUELOS", 26, TXT, SANS, 800, 1)
     b += t(28, 402, "EN TIEMPO REAL", 26, TXT, SANS, 800, 1)
-    b += t(28, 436, "ICEBERG · MLFLOW · AIRFLOW · KUBERNETES", 10, MUT, MONO, 400, 1.2)
+    b += t(28, 436, "ICEBERG · MLFLOW · AIRFLOW · K8S", 10, MUT, MONO, 400, 1.2)
+    b += f'<rect x="{w-28-104}" y="420" width="104" height="26" rx="3" fill="none" stroke="{CYAN}"/>' + t(w - 28 - 52, 437, "VER REPO ↗", 10, CYAN, MONO, 700, 1.2, "middle")
     return svg(w, h, b)
 
 
@@ -364,6 +409,7 @@ def work_pix2pix():
     b += t(28, 372, "SATÉLITE ⇄ MAPA", 26, TXT, SANS, 800, 1)
     b += t(28, 402, "CON GANs", 26, TXT, SANS, 800, 1)
     b += t(28, 436, "PYTORCH · PIX2PIX · A→B · B→A", 10, MUT, MONO, 400, 1.2)
+    b += f'<rect x="{w-28-104}" y="420" width="104" height="26" rx="3" fill="none" stroke="{CYAN}"/>' + t(w - 28 - 52, 437, "VER REPO ↗", 10, CYAN, MONO, 700, 1.2, "middle")
     return svg(w, h, b)
 
 
@@ -453,28 +499,35 @@ def work_vigia():
     b += mini_pipeline(w, 312, [("DETECTA", mx + 18), ("PRIORIZA", w / 2), ("EXPLICA", w - 46)])
     b += t(28, 372, "RADAR DE ANOMALÍAS", 26, TXT, SANS, 800, 1)
     b += t(28, 402, "EN VENTAS", 26, TXT, SANS, 800, 1)
-    b += t(28, 436, "XGBOOST · DATABRICKS · IA GENERATIVA", 10, MUT, MONO, 400, 1.2)
+    b += t(28, 436, "XGBOOST · DATABRICKS · GENAI", 10, MUT, MONO, 400, 1.2)
+    b += f'<rect x="{w-28-104}" y="420" width="104" height="26" rx="3" fill="none" stroke="{CYAN}"/>' + t(w - 28 - 52, 437, "VER REPO ↗", 10, CYAN, MONO, 700, 1.2, "middle")
     return svg(w, h, b)
 
 
 # ─────────────────────── REGISTRO DE MISIONES ───────────────────────
-def project_row(i, st, name, desc, tech, yr, linked):
+ROW_BG = "#0D1117"  # mismo fondo que GitHub en modo oscuro: los huecos entre filas no se ven
+
+
+def project_row(i, st, name, desc, tech, yr, linked, first=False):
     h = 66
     live = st == "EN CURSO"
-    b = f'<rect x="0.5" y="0.5" width="{W-1}" height="{h-1}" rx="6" fill="{PANEL}" stroke="{LINE}"/>'
-    b += f'<rect x="1" y="12" width="3" height="{h-24}" fill="{"url(#g)" if live else BLUE}"/>'
-    b += t(24, 38, f"P-{i+1:02d}", 10, BLUE, MONO, 700, 1)
-    b += t(78, 30, name, 16, TXT, SANS, 600, 0)
-    b += t(78, 49, desc, 11.5, MUT, SANS, 400, 0)
+    b = f'<rect width="{W}" height="{h}" fill="{ROW_BG}"/>'
+    if first:
+        b += f'<line x1="0" y1="0.5" x2="{W}" y2="0.5" stroke="{LINE}"/>'
+    b += f'<line x1="0" y1="{h-0.5}" x2="{W}" y2="{h-0.5}" stroke="{LINE}"/>'
+    b += f'<rect x="0" y="14" width="3" height="{h-28}" fill="{"url(#g)" if live else BLUE}"/>'
+    b += t(22, 38, f"P-{i+1:02d}", 10, BLUE, MONO, 700, 1)
+    b += t(76, 30, name, 16, TXT, SANS, 600, 0)
+    b += t(76, 49, desc, 11.5, MUT, SANS, 400, 0)
     b += t(W - 236, 38, tech, 8.5, DIM, MONO, 400, 1, "end")
     b += (f'<rect x="{W-214}" y="30" width="8" height="8" fill="{BLUE if live else CYAN}">'
           + ('<animate attributeName="opacity" values="1;.2;1" dur="1.4s" repeatCount="indefinite"/>' if live else '') + '</rect>')
     b += t(W - 200, 38, st, 9, TXT, MONO, 700, 1.2)
     if linked:
-        b += f'<rect x="{W-74}" y="21" width="56" height="24" rx="3" fill="none" stroke="{LINE}"/>'
-        b += t(W - 46, 37, "VER ↗", 9.5, CYAN, MONO, 700, 1, "middle")
+        b += f'<rect x="{W-70}" y="21" width="56" height="24" rx="3" fill="none" stroke="{LINE}"/>'
+        b += t(W - 42, 37, "VER ↗", 9.5, CYAN, MONO, 700, 1, "middle")
     else:
-        b += t(W - 46, 37, yr, 9.5, DIM, MONO, 400, 1, "middle")
+        b += t(W - 42, 37, yr, 9.5, DIM, MONO, 400, 1, "middle")
     return svg(W, h, b)
 
 
@@ -537,12 +590,13 @@ def main():
         save(f, section(n, tit))
     for i in range(1, 4):
         save(f"divider-{i}", divider(i))
+    save("about", about())
     save("work-tfg", work_tfg())
     save("work-vigia", work_vigia())
     save("work-flight", work_flight())
     save("work-pix2pix", work_pix2pix())
     for i, (st, name, desc, tech, yr) in enumerate(PROYECTOS):
-        save(f"project-{i+1}", project_row(i, st, name, desc, tech, yr, linked=st != "EN CURSO"))
+        save(f"project-{i+1}", project_row(i, st, name, desc, tech, yr, linked=st != "EN CURSO", first=i == 0))
     save("stack", stack())
     print("SVG generados en", OUT)
 

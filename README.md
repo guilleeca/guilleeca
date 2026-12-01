@@ -8,11 +8,7 @@
 
 <img src="assets/sec-about.svg" width="100%" alt="Sobre mí" />
 
-Estudiante de **Ingeniería y Sistemas de Datos** en la **ETSIT-UPM**.
-
-Me muevo entre **ingeniería de datos**, **streaming**, **machine learning** y **cloud**: sistemas que llevan el dato desde que se genera hasta que se convierte en una decisión.
-
-Ahora mismo, en órbita con mi **TFG**: un modelo de calidad de tiro (**xG**) para baloncesto.
+<img src="assets/about.svg" width="100%" alt="Estudiante de Ingeniería y Sistemas de Datos en la ETSIT-UPM. Me muevo entre ingeniería de datos, streaming, machine learning y cloud: sistemas que llevan el dato desde que se genera hasta que se convierte en decisión. Ahora mismo, con mi TFG: un modelo de calidad de tiro (xG) para baloncesto." />
 
 <img src="assets/divider-1.svg" width="100%" alt="" />
 
@@ -31,11 +27,7 @@ Ahora mismo, en órbita con mi **TFG**: un modelo de calidad de tiro (**xG**) pa
 
 <img src="assets/sec-projects.svg" width="100%" alt="Proyectos" />
 
-<img src="assets/project-1.svg" width="100%" alt="P-01 · TFG xG-Baloncesto — Calidad de tiro (expected goals) en NBA y Euroliga · privado, en curso" />
-<a href="https://github.com/cmartinezmeco/Vigia"><img src="assets/project-2.svg" width="100%" alt="P-02 · Vigia — Radar de anomalías en ventas diarias · contributor" /></a>
-<a href="https://github.com/guilleeca/Flight-Delay-Streaming-Pipeline"><img src="assets/project-3.svg" width="100%" alt="P-03 · Flight-Delay-Streaming-Pipeline" /></a>
-<a href="https://github.com/guilleeca/Traduccion-Imagenes-Satelitales"><img src="assets/project-4.svg" width="100%" alt="P-04 · Traduccion-Imagenes-Satelitales" /></a>
-<a href="https://github.com/guilleeca/Hybrid"><img src="assets/project-5.svg" width="100%" alt="P-05 · Hybrid" /></a>
+<p><img src="assets/project-1.svg" width="100%" alt="P-01 · TFG xG-Baloncesto — Calidad de tiro (expected goals) en NBA y Euroliga · privado, en curso" /><a href="https://github.com/cmartinezmeco/Vigia"><img src="assets/project-2.svg" width="100%" alt="P-02 · Vigia — Radar de anomalías en ventas diarias · contributor" /></a><a href="https://github.com/guilleeca/Flight-Delay-Streaming-Pipeline"><img src="assets/project-3.svg" width="100%" alt="P-03 · Flight-Delay-Streaming-Pipeline" /></a><a href="https://github.com/guilleeca/Traduccion-Imagenes-Satelitales"><img src="assets/project-4.svg" width="100%" alt="P-04 · Traduccion-Imagenes-Satelitales" /></a><a href="https://github.com/guilleeca/Hybrid"><img src="assets/project-5.svg" width="100%" alt="P-05 · Hybrid" /></a></p>
 
 <img src="assets/divider-3.svg" width="100%" alt="" />
 
